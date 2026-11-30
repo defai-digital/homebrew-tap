@@ -1,9 +1,9 @@
 class AxEngine < Formula
   desc "Mac-first LLM inference engine optimized for Apple M5 and later"
   homepage "https://github.com/defai-digital/ax-engine"
-  url "https://github.com/defai-digital/ax-engine/releases/download/v8.1.0/ax-engine-v8.1.0-macos-arm64.tar.gz"
-  version "8.1.0"
-  sha256 "6ad69c8c129c38c48cbab2f3c7f2f74592a52a15e6085f8fd2c15eee14a129cf"
+  url "https://github.com/defai-digital/ax-engine/releases/download/v8.2.0/ax-engine-v8.2.0-macos-arm64.tar.gz"
+  version "8.2.0"
+  sha256 "e41ef0a176bfd3ec2541742bfe2180e8fd468cb639203f86616e3d8eafdd6058"
   license "Apache-2.0"
 
   depends_on arch: :arm64
