@@ -1,8 +1,26 @@
-cask "ax-bi" do
-  version "2.2.2"
-  sha256 "047dcb507ffecace9991397e12f8f83e4e0158f80b9198a0fda94c49f2b08179"
+require "download_strategy"
+require "utils/github"
 
-  url "https://github.com/defai-digital/ax-bi/releases/download/ax-bi-desktop-v2.2.2/AX.BI_#{version}_aarch64.dmg"
+class AxBiPrivateReleaseDownloadStrategy < CurlDownloadStrategy
+  def initialize(url, name, version, headers: nil, **options)
+    token = GitHub::API.credentials
+    if token.to_s.empty?
+      raise CurlDownloadStrategyError, "Sign in with gh auth login using an account with access to defai-digital/ax-bi."
+    end
+
+    super(url, name, version, headers: Array(headers) + [
+      "Accept: application/octet-stream",
+      "Authorization: Bearer #{token}",
+    ], **options)
+  end
+end
+
+cask "ax-bi" do
+  version "3.1.0"
+  sha256 "83e61db46a99c2dad3fe511a17d262848dbb88463d44e840e4fe4851c260525f"
+
+  url "https://api.github.com/repos/defai-digital/ax-bi/releases/assets/888741277",
+      using: AxBiPrivateReleaseDownloadStrategy
   name "AX BI"
   desc "Desktop client and local runtime launcher for AX BI"
   homepage "https://github.com/defai-digital/ax-bi"
@@ -19,19 +37,8 @@ cask "ax-bi" do
   depends_on formula: "docker"
   depends_on formula: "docker-compose"
 
+  container type: :dmg
   app "AX BI.app"
-
-  preflight do
-    # Clears any pre-existing bundle so upgrades from untracked installs do not
-    # hit Homebrew's "already an App" guard.
-    app_path = "#{appdir}/AX BI.app"
-    FileUtils.rm_r(app_path) if File.exist?(app_path)
-  end
-
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/AX BI.app"]
-  end
 
   zap trash: [
     "~/Library/Application Support/com.axbi.desktop",
