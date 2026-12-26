@@ -11,10 +11,10 @@
 class AxCode < Formula
   desc "Sovereign AI coding agent — provider-agnostic, LSP-first"
   homepage "https://ax-code.app"
-  version "7.33.1"
+  version "7.33.2"
 
-  url "https://download.ax-code.com/releases/download/v7.33.1/ax-code-darwin-arm64.zip"
-  sha256 "458729006d2037453be9d9add077611a1d05a2b92e00bd9e342a33522c36cc3c"
+  url "https://download.ax-code.com/releases/download/v7.33.2/ax-code-darwin-arm64.zip"
+  sha256 "aa3959c7827ba3df17058c4abb7c7bf93596eed9ffb0e4968147d2c1a0977fa2"
   license "Apache-2.0"
 
   depends_on arch: :arm64
